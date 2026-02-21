@@ -1,0 +1,39 @@
+apiVersion: pxc.percona.com/v1
+kind: PerconaXtraDBCluster
+metadata:
+  name: pxc-cluster
+  namespace: pxc
+spec:
+  pxc:
+    size: 3
+    image: percona/percona-xtradb-cluster:5.7
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "1Gi"
+    volumeSpec:
+      persistentVolumeClaim:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 5Gi
+
+  secretsName: pxc-secrets
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pxc-mysql-service
+  namespace: pxc
+spec:
+  selector:
+    app.kubernetes.io/component: pxc
+    app.kubernetes.io/instance: pxc-cluster
+    app.kubernetes.io/name: percona-xtradb-cluster
+  ports:
+    - name: mysql
+      port: 3306
+      targetPort: 3306
+  type: ClusterIP
+

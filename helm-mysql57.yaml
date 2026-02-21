@@ -1,0 +1,30 @@
+image:
+  registry: docker.io
+  repository: mysql
+  tag: "5.7"
+  pullPolicy: IfNotPresent 
+
+auth:
+  rootPassword: "7Guru@123"
+  database: yiron_db
+  username: yiron_admin
+  password: "Yiron@123"
+
+primary:
+  persistence:
+    enabled: true
+    storageClass: local-path
+    size: 5Gi
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: 1
+    memory: 2Gi
+
+service:
+  type: ClusterIP
+  ports:
+    mysql: 3306

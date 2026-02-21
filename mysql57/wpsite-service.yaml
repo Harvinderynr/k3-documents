@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-02-17T06:43:15Z"
+  labels:
+    app: wpsite
+  name: wpsite
+  namespace: default
+  resourceVersion: "3076259"
+  uid: ba2385db-324a-4b14-aaf8-db2e720cac10
+spec:
+  clusterIP: 10.43.172.153
+  clusterIPs:
+  - 10.43.172.153
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: wpsite
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

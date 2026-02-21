@@ -1,0 +1,31 @@
+apiVersion: pxc.percona.com/v1
+kind: PerconaXtraDBCluster
+metadata:
+  name: mysql
+  namespace: pxc
+spec:
+  crVersion: "1.14.0"
+  secretsName: my-cluster-secrets
+  allowUnsafeConfigurations: false
+
+  pxc:
+    size: 3
+    image: percona/percona-xtradb-cluster:8.0
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "1Gi"
+      limits:
+        cpu: "2"
+        memory: "2Gi"
+    volumeSpec:
+      persistentVolumeClaim:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 20Gi
+
+  haproxy:
+    enabled: true
+    size: 2
+    image: percona/percona-xtradb-cluster-operator:1.14.0-haproxy

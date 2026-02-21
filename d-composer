@@ -1,0 +1,20 @@
+#version: "3.7"
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: hrms-mysql5
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 7Guru@123
+    ports:
+      - "3366:3306"
+    volumes:
+      - harmysql:/var/lib/mysql
+      - ./my.cnf:/etc/my.cnf:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-pmy-secret-pw"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+      harmysql:

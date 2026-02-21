@@ -1,0 +1,62 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: kubeissuer
+#  namespace: ssl
+spec:
+  acme:
+    email: harvinder.singh@yirontechnologies.com
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: kubeissuer
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate                                                                                                                                                       
+metadata:
+     name: kubcert
+#     namespace: ssl
+spec:
+   secretName: yirondemos
+   issuerRef:
+      name: kubeissuer
+      kind: ClusterIssuer
+   commonName: wp.yirondemos.com
+   dnsNames:
+   - wp.yirondemos.com
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kub-ssl-ingress
+#  namespace: ssl
+  annotations:
+#    kubernetes.io/ingress.class: traefik
+    cert-manager.io/cluster-issuer: kubeissuer
+#    kubernetes.io/ingress.class: ngnix
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+
+spec:
+  rules:
+  - host: wp.yirondemos.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: wpsite
+            port:
+              number: 80
+  ingressClassName: nginx
+  
+  tls:
+  - hosts:
+    - wp.yirondemos.com
+    secretName: yirondemos
+
